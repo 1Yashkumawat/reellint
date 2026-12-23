@@ -1,0 +1,87 @@
+name: "reellint Video QA"
+description: "ESLint for Reels, TikTok, Shorts & AI video renders — catch HDR, VFR, loudness, +faststart, and UI safe-zone defects in CI."
+author: "Yash Kumawat"
+branding:
+  icon: "video"
+  color: "green"
+
+inputs:
+  target:
+    description: "Path to a single video file or directory of videos."
+    required: true
+  platform:
+    description: "Target platform (reels, tiktok, shorts, linkedin, square, youtube)."
+    required: false
+    default: "reels"
+  profile:
+    description: "Safe-zone profile (strict or compact)."
+    required: false
+    default: "strict"
+  deep:
+    description: "Run deep FFmpeg probes (2-pass loudnorm, silence, black, freeze, signalstats)."
+    required: false
+    default: "true"
+  format:
+    description: "Output format (text, json, github, sarif)."
+    required: false
+    default: "github"
+  html-report:
+    description: "Optional output path for self-contained HTML proof report (single file mode)."
+    required: false
+    default: ""
+  install-ffmpeg:
+    description: "Install ffmpeg via apt-get on Ubuntu runners if missing."
+    required: false
+    default: "true"
+
+outputs:
+  exit-code:
+    description: "Exit code returned by reellint (0=pass/warn, 1=fail)."
+    value: ${{ steps.run-reellint.outputs.exit-code }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Ensure FFmpeg (Ubuntu)
+      if: inputs.install-ffmpeg == 'true' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        if ! command -v ffmpeg >/dev/null 2>&1; then
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        fi
+
+    - name: Run reellint
+      id: run-reellint
+      shell: bash
+      env:
+        TARGET: ${{ inputs.target }}
+        PLATFORM: ${{ inputs.platform }}
+        PROFILE: ${{ inputs.profile }}
+        DEEP: ${{ inputs.deep }}
+        FMT: ${{ inputs.format }}
+        HTML_REPORT: ${{ inputs.html-report }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        ARGS=(--platform "$PLATFORM" --format "$FMT")
+        if [ "$DEEP" = "true" ]; then
+          ARGS+=(--deep)
+        fi
+        set +e
+        if [ -d "$TARGET" ]; then
+          PYTHONPATH="$ACTION_PATH/src" python3 -m reellint batch "$TARGET" "${ARGS[@]}"
+          RC=$?
+        else
+          ARGS+=(--profile "$PROFILE")
+          if [ -n "$HTML_REPORT" ]; then
+            ARGS+=(--html-report "$HTML_REPORT")
+          fi
+          PYTHONPATH="$ACTION_PATH/src" python3 -m reellint check "$TARGET" "${ARGS[@]}"
+          RC=$?
+        fi
+        echo "exit-code=$RC" >> "$GITHUB_OUTPUT"
+        exit $RC

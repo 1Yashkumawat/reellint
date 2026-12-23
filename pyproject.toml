@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reellint"
+version = "1.0.0"
+description = "ESLint for Reels, TikTok, Shorts & AI video renders — zero-dependency CLI + MCP server for Claude Code, Codex, and Cursor."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [{ name = "Yash Kumawat" }]
+keywords = [
+  "ffmpeg",
+  "ffprobe",
+  "mcp",
+  "mcp-server",
+  "claude-code",
+  "codex",
+  "remotion",
+  "reels",
+  "tiktok",
+  "youtube-shorts",
+  "video-lint",
+  "hdr",
+  "loudness",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+]
+
+[project.urls]
+Homepage = "https://github.com/1Yashkumawat/reellint"
+Repository = "https://github.com/1Yashkumawat/reellint"
+Issues = "https://github.com/1Yashkumawat/reellint/issues"
+
+[project.scripts]
+reellint = "reellint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
