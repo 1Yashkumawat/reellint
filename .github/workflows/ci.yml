@@ -23,7 +23,16 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Python 3.9 on Ubuntu
+        if: matrix.python-version == '3.9'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/uv-tools"
+          "$RUNNER_TEMP/uv-tools/bin/python" -m pip install uv
+          "$RUNNER_TEMP/uv-tools/bin/uv" venv --python 3.9 "$RUNNER_TEMP/py39"
+          "$RUNNER_TEMP/py39/bin/python" --version
+          echo "$RUNNER_TEMP/py39/bin" >> "$GITHUB_PATH"
       - uses: actions/setup-python@v5
+        if: matrix.python-version != '3.9'
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install FFmpeg (Ubuntu 3.12 real integration run)
