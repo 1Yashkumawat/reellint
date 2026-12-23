@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+        exclude:
+          - os: macos-latest
+            python-version: "3.9"
+          - os: macos-latest
+            python-version: "3.10"
+          - os: macos-latest
+            python-version: "3.11"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install FFmpeg (Ubuntu 3.12 real integration run)
+        if: runner.os == 'Linux' && matrix.python-version == '3.12'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Compile check
+        run: python -m compileall -q src tests
+      - name: Unit & real-FFmpeg integration tests
+        run: python -m unittest discover -s tests -v
+      - name: MCP stdio smoke check
+        run: |
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"list_platforms","arguments":{}}}\n' \
+            | PYTHONPATH=src python -m reellint mcp
+      - name: CLI safe-zone check
+        run: PYTHONPATH=src python -m reellint safe-zone --platform reels --profile strict --width 1080 --height 1920
