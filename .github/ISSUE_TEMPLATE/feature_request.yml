@@ -1,0 +1,11 @@
+name: Platform Rule Request
+description: Suggest a new delivery spec, lint rule, or MCP tool
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: spec
+    attributes:
+      label: Platform / Spec Details
+      placeholder: "Platform, official doc link, and why this breaks exports"
+    validations:
+      required: true

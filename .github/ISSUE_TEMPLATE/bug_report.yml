@@ -1,0 +1,18 @@
+name: Bug Report
+description: Report a lint false-positive/false-negative or MCP issue
+labels: ["bug"]
+body:
+  - type: input
+    id: env
+    attributes:
+      label: Version & Platform
+      placeholder: "reellint 0.1.0, Python 3.12, ffmpeg 7.1, macOS"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Command & Output
+      placeholder: "Paste exact command and redacted ffprobe/reellint JSON output"
+    validations:
+      required: true
