@@ -72,6 +72,8 @@ reellint safe-zone --platform shorts --profile strict --svg-out shorts_safe.svg
 
 ## Claude Code, Codex, Cursor & Antigravity (MCP + Skill)
 
+[View ReelLint on Glama](https://glama.ai/mcp/servers/1Yashkumawat/reellint) to browse the MCP server listing.
+
 **MCP config (zero extra `mcp` package needed):**
 ```json
 {
