@@ -250,7 +250,7 @@ class TestReellintUnit(unittest.TestCase):
             self.assertTrue(path.is_file(), msg=f"Missing {path}")
         self.assertIn("using: \"composite\"", (ROOT / "action.yml").read_text(encoding="utf-8"))
         self.assertIn("id-token: write", (ROOT / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8"))
-        self.assertIn("macos-latest", (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
+        self.assertIn("os: [ubuntu-latest, macos-15]", (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
 
 
 @unittest.skipUnless(resolve_tool("ffmpeg") and resolve_tool("ffprobe"), "FFmpeg/FFprobe not available")
