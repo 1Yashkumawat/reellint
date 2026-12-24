@@ -2,6 +2,8 @@
 
 **ESLint for Reels, TikTok, Shorts & AI video renders — zero-dependency CLI, interactive HTML visual proof report, GitHub Action, Agent Skill, and stdio MCP server.**
 
+![reellint demo](assets/demo.gif)
+
 Stop shipping washed-out HDR iPhone renders, VFR audio drift, crushed full-range (`pc`) colors, silent hooks, black/frozen frames, missing `+faststart` atoms, or captions hidden behind Instagram/TikTok/Shorts UI chrome.
 
 - **Zero Python dependencies** (Python 3.9+ standard library only; optional `ffmpeg`/`ffprobe` for deep probes & keyframe proofs)
